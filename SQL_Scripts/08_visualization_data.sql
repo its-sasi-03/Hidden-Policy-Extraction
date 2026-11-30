@@ -1,0 +1,1 @@
+SELECT cgpa,CASE WHEN public.hidden_student_check('CSE',cgpa) THEN 1 ELSE 0 END AS cse,CASE WHEN public.hidden_student_check('ECE',cgpa) THEN 1 ELSE 0 END AS ece,CASE WHEN public.hidden_student_check('ME',cgpa) THEN 1 ELSE 0 END AS me,CASE WHEN public.hidden_student_check('IT',cgpa) THEN 1 ELSE 0 END AS it FROM generate_series(0.0,10.0,0.5) g(cgpa) ORDER BY cgpa;
